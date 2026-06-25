@@ -35,7 +35,7 @@ func answerHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 
-	answer := shared.GetAnswer()
+	answer := shared.GetAnswer() + 10
 	resp := Response{Message: fmt.Sprintf("The answer to the great question is %d", answer)}
 	json.NewEncoder(w).Encode(resp)
 }
